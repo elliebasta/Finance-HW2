@@ -29,10 +29,12 @@ def bond_calc(parval, ann_cp_rate, ann_ytm, years, periods_per_year):
 # To plot the value/yield graph
 def plot_bond_price_yield(parval, ann_cp_rate, years, periods_per_year,
                             ytm_min=0.01, ytm_max=0.15, current_ytm=None): # checking yields 1%-15%
+    # Starting from 1% and going up to 15% in steps of 0.1% 
     ytm_range = [ytm_min + i * 0.001 for i in range(int((ytm_max - ytm_min) / 0.001) + 1)]
     prices = []
  
     for y in ytm_range:
+        # calculate the bond value at each ytm 
         price, _, _ = bond_calc(parval, ann_cp_rate, y, years, periods_per_year)
         prices.append(price)
  
@@ -45,8 +47,8 @@ def plot_bond_price_yield(parval, ann_cp_rate, years, periods_per_year,
                    label=f"Current YTM = {current_ytm*100:.1f}%")
  
     ax.set_xlabel("Yield to Maturity (%)")
-    ax.set_ylabel("Bond Value ($)")
-    ax.set_title("Bond Value vs. Yield")
+    ax.set_ylabel("Bond Price ($)")
+    ax.set_title("Bond Price vs. Yield")
     ax.axhline(parval, color="gray", linestyle="--", linewidth=0.8, label="Par Value")
     ax.legend()
     ax.grid(True, alpha=0.3)
