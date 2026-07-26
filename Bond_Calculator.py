@@ -45,8 +45,8 @@ def plot_bond_price_yield(parval, ann_cp_rate, years, periods_per_year,
                    label=f"Current YTM = {current_ytm*100:.1f}%")
  
     ax.set_xlabel("Yield to Maturity (%)")
-    ax.set_ylabel("Bond Price ($)")
-    ax.set_title("Bond Price vs. Yield")
+    ax.set_ylabel("Bond Value ($)")
+    ax.set_title("Bond Value vs. Yield")
     ax.axhline(parval, color="gray", linestyle="--", linewidth=0.8, label="Par Value")
     ax.legend()
     ax.grid(True, alpha=0.3)
