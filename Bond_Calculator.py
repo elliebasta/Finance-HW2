@@ -28,7 +28,7 @@ def bond_calc(parval, ann_cp_rate, ann_ytm, years, periods_per_year):
  
 # To plot the value/yield graph
 def plot_bond_price_yield(parval, ann_cp_rate, years, periods_per_year,
-                            ytm_min=0.01, ytm_max=0.15, current_ytm=None): # checking yields 1%-15%
+                            ytm_min=0.01, ytm_max=0.19, current_ytm=None): # checking yields 1%-15%
     # Starting from 1% and going up to 15% in steps of 0.1% 
     ytm_range = [ytm_min + i * 0.001 for i in range(int((ytm_max - ytm_min) / 0.001) + 1)]
     prices = []
@@ -40,15 +40,24 @@ def plot_bond_price_yield(parval, ann_cp_rate, years, periods_per_year,
  
     fig, ax = plt.subplots(figsize=(8, 5))
     ax.plot([y * 100 for y in ytm_range], prices, label="Bond Price")
- 
+    
+    # to plot the current ytm with a pointer
     if current_ytm is not None:
         current_price, _, _ = bond_calc(parval, ann_cp_rate, current_ytm, years, periods_per_year)
-        ax.scatter([current_ytm * 100], [current_price], color="red", zorder=5,
-                   label=f"Current YTM = {current_ytm*100:.1f}%")
- 
+        ax.scatter([current_ytm * 100], [current_price], color="red", zorder=5)
+    ax.annotate(
+            f"YTM = {current_ytm*100:.1f}%",
+            xy=(current_ytm * 100, current_price),          # point being labeled
+            xytext=(current_ytm * 100 + 1.5, current_price + parval * 0.05),
+            arrowprops=dict(facecolor="red", arrowstyle="->", lw=.5),
+            fontsize=11,
+            color="red"
+        )
+    
     ax.set_xlabel("Yield to Maturity (%)")
-    ax.set_ylabel("Bond Price ($)")
-    ax.set_title("Bond Price vs. Yield")
+    ax.set_ylabel("Bond Value ($)")
+    ax.set_title("Bond Value vs. Yield")
+    ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda x, pos: f"${x:,.0f}"))
     ax.axhline(parval, color="gray", linestyle="--", linewidth=0.8, label="Par Value")
     ax.legend()
     ax.grid(True, alpha=0.3)
